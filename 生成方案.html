@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>学习机专属方案推荐 - 顾问工作台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f0f5ff;
+      --card-bg: #ffffff;
+      --accent: #4a7cfc;
+      --accent-soft: rgba(74, 124, 252, 0.1);
+      --accent-deep: #2563eb;
+      --text-main: #1e2d4d;
+      --text-light: #5a6f99;
+      --border-soft: #c7d7f8;
+      --shadow-soft: 0 10px 25px rgba(37, 99, 235, 0.08);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top, #dce8ff, var(--bg));
+      color: var(--text-main);
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 16px 10px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-inner {
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    header {
+      margin-bottom: 12px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .title-main {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-tag {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      border: 1px solid rgba(74, 124, 252, 0.4);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(244, 214, 168, 0.9);
+    }
+
+    .card-inner {
+      padding: 14px 16px 16px;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff4ff;
+      color: #2563eb;
+      border: 1px solid #c7d7f8;
+    }
+
+    .workspace {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    .sidebar {
+      flex: 0 0 30%;
+      max-width: 360px;
+    }
+
+    .preview-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 170px);
+      overflow: hidden;
+    }
+
+    .preview-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-label-hint {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .input-text,
+    .select {
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 7px 12px;
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+      background: #fffdfa;
+      color: var(--text-main);
+      appearance: none;
+    }
+
+    .input-text:focus,
+    .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(74, 124, 252, 0.22);
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .form-tip {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .preview-title-main {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .preview-subtitle {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .preview-meta {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .sub-card {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(244, 214, 168, 0.9);
+      padding: 10px 12px;
+      background: #fffdf9;
+    }
+
+    .sub-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-card-tag {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #eff4ff;
+      color: #2563eb;
+      border: 1px solid rgba(241, 213, 168, 0.9);
+    }
+
+    .sub-card-body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .sub-card-body p {
+      margin: 6px 0;
+    }
+
+    .sub-card-body strong {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .link-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .link-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .link-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 7px 10px;
+      font-size: 12px;
+      background: #fffdfa;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .link-btn {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 10px;
+      font-size: 12px;
+      background: linear-gradient(135deg, #6b9dfb, #4a7cfc);
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .link-btn:active {
+      transform: translateY(1px);
+    }
+
+    .link-tip {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .module-box {
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #fffdfa;
+      padding: 8px 10px;
+      min-height: 36px;
+    }
+
+    .module-placeholder {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .module-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plan-editor {
+      margin-top: 4px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px dashed rgba(230, 126, 34, 0.65);
+      background: #fffaf3;
+    }
+
+    .plan-header {
+      display: grid;
+      grid-template-columns: 2.2fr 1.3fr 1.3fr 0.8fr;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .plan-header span {
+      padding: 0 2px;
+    }
+
+    .plan-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .plan-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.3fr 1.3fr 0.8fr;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .plan-row select,
+    .plan-row input {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 4px 8px;
+      font-size: 12px;
+      background: #fffdfa;
+      outline: none;
+    }
+
+    .plan-row input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .plan-row input::-webkit-outer-spin-button,
+    .plan-row input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .plan-row button {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 6px;
+      font-size: 11px;
+      background: #dce8ff;
+      color: #1d4ed8;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .plan-add-btn {
+      width: 100%;
+      margin-top: 2px;
+      border-radius: 999px;
+      border: none;
+      padding: 6px 10px;
+      font-size: 12px;
+      background: #eff4ff;
+      color: #2563eb;
+      cursor: pointer;
+    }
+
+    .plan-add-btn:active {
+      transform: translateY(1px);
+    }
+
+    .plan-foot-tip {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 768px) {
+      .workspace {
+        flex-direction: column;
+      }
+      .sidebar {
+        flex: none;
+        max-width: 100%;
+      }
+      .preview-wrap {
+        max-height: none;
+      }
+      .preview-scroll {
+        overflow: visible;
+      }
+      .title-main {
+        font-size: 18px;
+      }
+      .plan-header {
+        display: none;
+      }
+      .plan-row {
+        grid-template-columns: 1.6fr 1.1fr 1.1fr 0.7fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-inner">
+      <header>
+        <div class="title-row">
+          <div class="title-main">
+            <span>学习机专属方案推荐</span>
+            <span class="title-tag">线下销售顾问使用版</span>
+          </div>
+        </div>
+        <div class="subtitle">
+          顾问只需要填写客户档案，系统自动生成沟通方案、日常学习方案与专属链接，内部逻辑与功能清单全部集成在页面中。
+        </div>
+      </header>
+
+      <div class="workspace">
+        <!-- 1. 客户档案区 -->
+        <aside class="sidebar card">
+          <div class="card-inner">
+            <div class="section-title-row">
+              <div class="section-title">
+                <span>1. 客户档案区</span>
+              </div>
+              <span class="section-tag">现场边聊边补充</span>
+            </div>
+
+            <div class="form-grid">
+              <!-- 姓名 -->
+              <div class="form-group">
+                <label class="form-label" for="inputName">
+                  客户姓名 / 昵称
+                  <span class="form-label-hint">（选填）</span>
+                </label>
+                <input
+                  type="text"
+                  id="inputName"
+                  class="input-text"
+                  placeholder="请输入孩子姓名或昵称（选填）"
+                />
+                <div class="form-tip">填写后，所有话术与报告会自动替换称呼；不填时统一称为”孩子”。</div>
+              </div>
+
+              <!-- 学段 -->
+              <div class="form-group">
+                <label class="form-label" for="selectStage">学段</label>
+                <div class="select-wrap">
+                  <select id="selectStage" class="select"></select>
+                </div>
+              </div>
+
+              <!-- 年级 -->
+              <div class="form-group">
+                <label class="form-label" for="selectGrade">年级</label>
+                <div class="select-wrap">
+                  <select id="selectGrade" class="select" disabled></select>
+                </div>
+              </div>
+
+              <!-- 学科 -->
+              <div class="form-group">
+                <label class="form-label" for="selectSubject">学科</label>
+                <div class="select-wrap">
+                  <select id="selectSubject" class="select" disabled></select>
+                </div>
+              </div>
+
+              <!-- 需要提升的模块 -->
+              <div class="form-group">
+                <label class="form-label">
+                  重点提升模块
+                  <span class="form-label-hint">（多选）</span>
+                </label>
+                <div class="module-box">
+                  <div id="modulePlaceholder" class="module-placeholder">
+                    请先选择学段和学科，系统自动列出可提升的模块。
+                  </div>
+                  <div id="moduleList" class="module-list" style="display:none;"></div>
+                </div>
+              </div>
+
+              <!-- 机型 -->
+              <div class="form-group">
+                <label class="form-label" for="selectModel">使用机型 / 意向机型</label>
+                <div class="select-wrap">
+                  <select id="selectModel" class="select"></select>
+                </div>
+              </div>
+
+              <!-- 学情 -->
+              <div class="form-group">
+                <label class="form-label" for="selectPerformance">孩子学情</label>
+                <div class="select-wrap">
+                  <select id="selectPerformance" class="select"></select>
+                </div>
+              </div>
+
+              <!-- 场景 -->
+              <div class="form-group">
+                <label class="form-label" for="selectScene">使用场景</label>
+                <div class="select-wrap">
+                  <select id="selectScene" class="select"></select>
+                </div>
+                <div class="form-tip">不同场景会切换对应话术与学习颗粒度建议。</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 右侧：2/3/4 -->
+        <section class="preview-wrap card">
+          <div class="card-inner preview-scroll">
+            <div>
+              <div class="preview-title-main" id="previewTitle">
+                孩子的专属学习方案
+              </div>
+              <div class="preview-subtitle" id="previewSubtitle">
+                根据当前档案信息，自动生成一套可直接对家长复述的沟通方案与学习规划。
+              </div>
+              <div class="preview-meta" id="previewMeta">
+                当前档案：学段 - 未选择 ｜ 学科 - 未选择 ｜ 年级 - 未选择 ｜ 场景 - 未选择 ｜ 学情 - 未选择 ｜ 机型 - 未选择 ｜ 提升模块 - 未特别指定
+              </div>
+            </div>
+
+            <!-- 2. 沟通方案 -->
+            <div class="sub-card">
+              <div class="sub-card-title">
+                2. 沟通方案（教研视角话术）
+                <span class="sub-card-tag">痛点挖掘 · 共情 · 方案 · 促单</span>
+              </div>
+              <div class="sub-card-body" id="talkBlock"></div>
+            </div>
+
+            <!-- 3. 建议日常学习方案 -->
+            <div class="sub-card">
+              <div class="sub-card-title">
+                3. 建议日常学习方案
+                <span class="sub-card-tag">功能清单 × 使用颗粒度</span>
+              </div>
+              <div class="sub-card-body">
+                <p id="dailyPlanHint">
+                  系统会根据学段 / 场景给出一个基础建议，你可以在下方“功能 + 颗粒度”表格中自由增删和调整，形成对家长更有说服力的学习日历。
+                </p>
+                <div class="plan-editor">
+                  <div class="plan-header">
+                    <span>功能清单</span>
+                    <span>每周使用频次（次）</span>
+                    <span>每次时长（分钟）</span>
+                    <span>操作</span>
+                  </div>
+                  <div class="plan-rows" id="planRows"></div>
+                  <button type="button" id="addPlanRowBtn" class="plan-add-btn">+ 新增一条学习安排</button>
+                  <div class="plan-foot-tip">
+                    导购小贴士：建议总时长控制在{{name}}可接受的范围内（例如小学阶段每天 20~40 分钟），现场可以一边勾画一周表，一边讲解每一行功能的作用。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. 学科学习路径 -->
+            <div class="sub-card">
+              <div class="sub-card-title">
+                4. 学科学习路径参考
+                <span class="sub-card-tag">基于推荐规则表</span>
+              </div>
+              <div class="sub-card-body" id="pathBlock">
+                <p style="color:var(--text-light);font-size:12px;">请先选择学段、年级、学科和学情，系统将自动匹配推荐学习路径。</p>
+              </div>
+            </div>
+
+            <!-- 5. 专属学习方案链接 -->
+            <div class="sub-card">
+              <div class="sub-card-title">
+                5. 专属学习方案链接
+                <span class="sub-card-tag">可发送给家长 / 自己留存</span>
+              </div>
+              <div class="sub-card-body">
+                <p id="linkIntro">
+                  根据当前档案信息，为{{name}}生成一条专属学习方案链接（示例地址，可对接真实落地页）。
+                </p>
+                <div class="link-row">
+                  <div class="link-input-row">
+                    <input type="text" id="planLinkInput" class="link-input" readonly />
+                    <button type="button" id="copyLinkBtn" class="link-btn">复制链接</button>
+                  </div>
+                  <div class="link-tip">
+                    链接包含完整方案数据，家长点击即可直接查看，无需安装任何 App。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 功能清单数据 -->
+  <script src="features.js"></script>
+  <!-- 学习路径 + 话术数据 -->
+  <script src="pathdata.js"></script>
+  <script>
+    /***********************
+     * 1. 配置：学段 / 学科 / 年级 / 模块 / 机型 / 学情 / 场景
+     ***********************/
+    const stageConfig = {
+      "幼儿园": {
+        grades: ["小班", "中班", "大班"],
+        subjects: ["语言启蒙", "英语启蒙", "思维启蒙"]
+      },
+      "小学": {
+        grades: ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"],
+        subjects: ["语文", "数学", "英语"]
+      },
+      "初中": {
+        grades: ["初一", "初二", "初三"],
+        subjects: ["语文", "数学", "英语"]
+      }
+    };
+
+    // 提升模块清单
+    const moduleConfig = {
+      "幼儿园": {
+        "语言启蒙": ["语言表达", "语言启蒙", "幼小衔接"],
+        "英语启蒙": ["英语启蒙", "口语启蒙"],
+        "思维启蒙": ["思维启蒙", "幼小衔接"]
+      },
+      "小学": {
+        "语文": ["基础字词", "古诗词", "阅读", "写作", "培优"],
+        "数学": ["基础计算", "应用题", "几何", "培优", "综合"],
+        "英语": ["启蒙", "单词", "语法", "听说交际", "阅读", "写作", "课外培优"]
+      },
+      "初中": {
+        "语文": ["基础字词", "古诗词", "阅读", "写作", "培优"],
+        "数学": ["基础计算", "应用题", "几何", "培优", "综合备考", "中考"],
+        "英语": ["单词", "语法", "听说交际", "阅读", "写作"]
+      }
+    };
+
+    // 机型列表（基础信息表中的具体型号 + 补充）
+    const modelsConfig = [
+      "T90 Pro",
+      "T90 lite",
+      "T30Ultra",
+      "T30 Pro",
+      "T30 lite",
+      "Lumie10",
+      "Lumie10 Pro",
+      "S30 Tubro",
+      "S30",
+      "P30",
+      "T10",
+      "T20 Pro",
+      "T20",
+      "其他机型"
+    ];
+
+    const basePerformanceOptions = [
+      "中等偏下",
+      "中等",
+      "拔高"
+    ];
+
+    const extraPerformancePrimaryEnglish = "0基础";
+
+    const sceneOptions = [
+      "基础巩固",
+      "习惯培养",
+      "考试冲刺",
+      "偏科突破",
+      "综合拔高"
+    ];
+
+    /***********************
+     * 2. 沟通方案话术模板
+     ***********************/
+    const talkTemplates = {
+      "基础巩固": {
+        pain:
+          "从你刚才的描述看，{{name}}在{{subject}}这一块属于“{{performance}}”的状态，经常出现课堂上感觉听懂了，回家做题就不会，或者一换题型就蒙的情况。长此以往，{{stage}}这一阶段该打牢的基础如果没跟上，后面难度一上来，孩子会越来越吃力。",
+        empathy:
+          "家长这边其实已经很用心了，只是每天工作也忙，很难做到像老师一样系统地帮{{name}}把每个知识点捋清楚、每道题都讲到位。很多家长都会有一种感觉：花了很多时间陪写作业，但效果不稳定，亲子关系反而容易紧张。",
+        solution:
+          "在这种情况下，我们更推荐先帮{{name}}做“基础盘点”和“单元补齐”。可以用学习机把{{subject}}拆成一个个知识小颗粒：先通过讲解课把概念和例题讲清楚，再配套练习题即时检测，做错的题自动进错题本，系统再推同类题反复巩固，这样{{name}}每补齐一个小点，基础就扎实一分。",
+        closing:
+          "你可以这样和家长说：先别急着报太多班，我们先用机器把{{name}}课本上的内容吃透，做到课堂上老师讲到哪、孩子跟到哪，基础一稳，后面不管是提分还是拔高都会轻松很多。"
+      },
+      "习惯培养": {
+        pain:
+          "目前{{name}}在学习习惯上最大的挑战，是“能不能主动、能不能坚持”。哪怕题目本身不算太难，但如果每天学习时间和节奏不固定，很容易出现三天打鱼两天晒网，成绩就会时好时坏。",
+        empathy:
+          "家长这边其实也知道习惯很重要，但每天要盯时间、盯进度、盯完成情况，非常耗精力，而且一催多了小朋友还容易产生逆反。很多家长跟我们说，最头疼的不是题目难，而是“要不要学”和“什么时候学”的拉扯。",
+        solution:
+          "学习机在这里可以帮大忙：可以给{{name}}设定一个固定的学习日程，比如每天晚饭后 20 分钟、一周 4~5 天，系统会自动推送当天任务，完成后有可视化进度和小奖励。这样家长更多是做“监督签名”和“情绪鼓励”，具体任务让机器来安排，习惯就容易养成。",
+        closing:
+          "你可以跟家长强调：我们不是要一下子把{{name}}变成学霸，而是先帮他养成‘自己打开机器、自己完成任务’这个小习惯，一旦这个习惯稳了，后面再谈提分就顺畅很多。"
+      },
+      "考试冲刺": {
+        pain:
+          "现在离关键考试还有一段时间，{{name}}的整体感觉是“学了不少，但分数上不去”，尤其在{{subject}}上，平时作业还可以，一到考试就容易丢一些本来应该拿到的分。",
+        empathy:
+          "家长最担心的就是这种‘会而不对’的情况：明明知识点都讲过了，卷子一拿回来一看，很多都是粗心、审题不细、步骤没写全这些丢分，感觉时间花了，但分数不够理想。",
+        solution:
+          "针对考试冲刺，我们会建议用学习机做三件事：第一，让系统先通过小测快速摸清{{name}}在哪些题型、哪些知识点上丢分；第二，集中刷这些高频丢分点的专项题库，并通过错题本和同类题推送反复练；第三，在考前一段时间安排模拟卷计时训练，让{{name}}提前适应考试节奏和心理压力。",
+        closing:
+          "你可以这样总结给家长听：我们不是盲目多刷题，而是先找准丢分点，再把分值高、容易提的那一部分分先捡回来，这样每一次练习都更有价值。"
+      },
+      "偏科突破": {
+        pain:
+          "{{name}}整体成绩还可以，但在{{subject}}这一科明显拉分，导致总分怎么也上不去。偏科时间一长，孩子自己也会对这门课产生畏难情绪，越不擅长越不愿意碰。",
+        empathy:
+          "很多家长都有类似困惑：明明其他科目都不错，就这一科拖后腿，到底要不要花大精力单独补？补到什么程度合适？如果方法不对，很容易变成家长和孩子都很累，但成绩起伏不大。",
+        solution:
+          "在偏科场景下，更适合用学习机做“专题突破”。可以先让系统通过诊断题把{{subject}}拆成几个大模块，看看{{name}}到底是哪个板块掉得最多；然后针对这 1~2 个短板模块，安排‘基础复盘 + 专项训练 + 错题巩固’的组合，其他科目则保持轻量复习，避免新偏科产生。",
+        closing:
+          "你可以强调给家长：我们不是平均用力所有科目一起补，而是先把这一门短板拉上来，让{{name}}在总分上先看到一轮明显的变化，孩子有信心了，后面再做全面优化就更容易。"
+      },
+      "综合拔高": {
+        pain:
+          "{{name}}现在属于基础比较稳的类型，日常作业和小测问题不大，但在更高难度的综合题、压轴题上，常常缺少系统的解题思路，导致分数难以再往上冲一档。",
+        empathy:
+          "家长会有一种感觉：‘好像能学，但不知道怎么更进一步’，报培优班又担心时间太碎、内容不针对自己的孩子，想找一套既系统又能量身定制的拔高路径。",
+        solution:
+          "在综合拔高阶段，学习机可以提供分层进阶的题库和思维训练。比如在{{subject}}里，先把基础题确保不丢分，再挑选中高难度题型做专项训练，让{{name}}看到“这一类题应该怎么拆步骤、怎么建模型”。同时配合错题回顾和反思，引导孩子自己总结一套适合自己的解题模板。",
+        closing:
+          "你可以这样收口：这个阶段我们追求的是‘题目难一点也不怕，知道怎么下手’，让{{name}}在班级甚至年级里多拿那几十分的优势。"
+      }
+    };
+
+    /***********************
+     * 3. 日常学习摘要模板
+     ***********************/
+    const dailyPlanTemplates = {
+      "幼儿园": {
+        default:
+          "对于{{name}}这个年龄段，我们更关注的是“兴趣 + 习惯”的养成。建议每周安排 4~5 天学习机使用时间，每次 10~15 分钟为主，可以从儿歌、动画故事、启蒙互动游戏开始，让{{name}}先喜欢上“自己打开机器”的过程。",
+        "习惯培养":
+          "建议每天固定在睡前或晚饭后，给{{name}}安排 10 分钟的启蒙内容：比如 5 分钟听故事 + 5 分钟跟读儿歌。重点不是学多少知识，而是让孩子形成“每天都有一小段固定的学习机时间”的节奏。"
+      },
+      "小学": {
+        default:
+          "对于小学阶段的{{name}}，建议每周 5 天使用学习机，每次 20~30 分钟，语文/数学/英语可以按天轮换：前 10~15 分钟做课内同步复习，后 10~15 分钟做专项训练或错题巩固，保证当天课堂内容当天消化。",
+        "基础巩固":
+          "每天可以按“语文 10 分钟 + 数学 10 分钟”或“数学 10 分钟 + 英语 10 分钟”的节奏来用机器：先用同步精讲课快速复盘课堂知识，再做当课对应的随堂练习，错题交给错题本集中处理，家长主要负责提醒开始和结束。",
+        "考试冲刺":
+          "在考试前 1~2 个月，建议把机器使用节奏调整为“平时同步 + 周末模拟”。平日每晚 20 分钟，主要做当天知识点的小练和错题整理；周末可以用机器做一到两套仿真卷，系统自动判分后，重点复盘丢分题型。"
+      },
+      "初中": {
+        default:
+          "初中阶段知识量明显增加，建议每周 5~6 天使用学习机，每次 30~40 分钟。可以按“语文 / 数学 / 英语轮换”的方式安排：当天课堂内容用 15 分钟同步复盘，再用 15~25 分钟做专项练习或错题巩固。",
+        "偏科突破":
+          "如果{{name}}在某一科偏科明显，可以在这门科目上单独拉出 3~4 个晚上的时间，每次 30 分钟：前 10 分钟用讲解课重新梳理薄弱知识点，后 20 分钟刷对应题型。其他科目则保持每周 1~2 次轻量复习，避免新的偏科出现。"
+      }
+    };
+
+    /***********************
+     * 4. 从 features.js 派生：功能清单（用于学习方案表）
+     ***********************/
+    const planFeaturesRaw = (window.featureList || []).map((f, index) => ({
+      id: f.id && String(f.id).trim() ? String(f.id) : `feat_${index}`,
+      name: f.name,
+      subjects: f.subjects || [],
+      stages: f.stages || [],
+      scenes: f.scenes || [],
+      models: f.models || [],
+      recommendUsage: f.recommendUsage || ""
+    }));
+
+    function normalizeStageForFeature(stage) {
+      if (!stage) return null;
+      return stage; // UI 中即为 幼儿园 / 小学 / 初中
+    }
+
+    function getAvailableFeatures(ctx) {
+      const phase = normalizeStageForFeature(ctx.stage);
+      const forbidInSchoolEnglish =
+        ctx.stage === "小学" &&
+        ctx.subject === "英语" &&
+        selectPerformance.value === extraPerformancePrimaryEnglish;
+
+      const selectedModules = getSelectedModuleValues();
+
+      return planFeaturesRaw.filter(f => {
+        const stageOk = !phase || !f.stages.length || f.stages.includes(phase);
+        const subjectOk = !ctx.subject || !f.subjects.length || f.subjects.includes(ctx.subject);
+
+        if (!stageOk || !subjectOk) return false;
+
+        // 小学 + 英语 + 未开始校内学习：禁止课内同步类功能
+        if (forbidInSchoolEnglish && f.scenes && f.scenes.some(s => s.startsWith("课内同步"))) {
+          return false;
+        }
+
+        // 如果勾选了提升模块，可以在这里进一步做“软过滤”（目前先不过滤，只依据学段/学科）
+        // 预留逻辑：根据 selectedModules 和 f.goals 等做更细粒度匹配
+
+        return true;
+      });
+    }
+
+    /***********************
+     * 5. DOM 获取
+     ***********************/
+    const inputName = document.getElementById("inputName");
+    const selectStage = document.getElementById("selectStage");
+    const selectSubject = document.getElementById("selectSubject");
+    const selectGrade = document.getElementById("selectGrade");
+    const selectModel = document.getElementById("selectModel");
+    const selectPerformance = document.getElementById("selectPerformance");
+    const selectScene = document.getElementById("selectScene");
+
+    const previewTitle = document.getElementById("previewTitle");
+    const previewSubtitle = document.getElementById("previewSubtitle");
+    const previewMeta = document.getElementById("previewMeta");
+    const talkBlock = document.getElementById("talkBlock");
+    const dailyPlanHint = document.getElementById("dailyPlanHint");
+    const linkIntro = document.getElementById("linkIntro");
+    const planLinkInput = document.getElementById("planLinkInput");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+
+    const planRowsContainer = document.getElementById("planRows");
+    const addPlanRowBtn = document.getElementById("addPlanRowBtn");
+
+    const modulePlaceholder = document.getElementById("modulePlaceholder");
+    const moduleList = document.getElementById("moduleList");
+
+    /***********************
+     * 6. 工具：姓名 / 模板 / 模块
+     ***********************/
+    function getDisplayName() {
+      const raw = inputName.value.trim();
+      return raw || "孩子";
+    }
+
+    function getCurrentContext() {
+      return {
+        name: getDisplayName(),
+        stage: selectStage.value || "当前学段",
+        subject: selectSubject.value || "目标学科",
+        grade: selectGrade.value || "当前年级",
+        scene: selectScene.value || "当前场景",
+        performance: selectPerformance.value || "当前学情",
+        model: selectModel.value || "当前机型"
+      };
+    }
+
+    function renderTemplate(tpl, ctx) {
+      if (!tpl) return "";
+      return tpl
+        .replace(/{{name}}/g, ctx.name)
+        .replace(/{{stage}}/g, ctx.stage)
+        .replace(/{{subject}}/g, ctx.subject)
+        .replace(/{{grade}}/g, ctx.grade)
+        .replace(/{{scene}}/g, ctx.scene)
+        .replace(/{{performance}}/g, ctx.performance)
+        .replace(/{{model}}/g, ctx.model);
+    }
+
+    function getSelectedModuleValues() {
+      if (!moduleList) return [];
+      return Array.from(
+        moduleList.querySelectorAll('input[type="checkbox"]:checked')
+      ).map(input => input.value);
+    }
+
+    function getSelectedModulesText() {
+      const checked = getSelectedModuleValues();
+      if (!checked.length) return "未特别指定";
+      if (checked.length <= 2) return checked.join("、");
+      return `${checked.slice(0, 2).join("、")} 等 ${checked.length} 项`;
+    }
+
+    function updateModuleOptions() {
+      if (!modulePlaceholder || !moduleList) return;
+
+      const stage = selectStage.value;
+      const subject = selectSubject.value;
+
+      moduleList.innerHTML = "";
+
+      const stageMap = moduleConfig[stage];
+      const modules =
+        stage && subject && stageMap && stageMap[subject]
+          ? stageMap[subject]
+          : null;
+
+      if (!modules || !modules.length) {
+        modulePlaceholder.style.display = "block";
+        modulePlaceholder.textContent =
+          "请先选择上方的学段和学科，系统会自动列出该学科可重点提升的模块。";
+        moduleList.style.display = "none";
+        return;
+      }
+
+      modulePlaceholder.style.display = "none";
+      moduleList.style.display = "flex";
+
+      modules.forEach((m, idx) => {
+        const id = `module-${idx}`;
+        const label = document.createElement("label");
+        label.style.display = "inline-flex";
+        label.style.alignItems = "center";
+        label.style.gap = "4px";
+        label.style.fontSize = "12px";
+        label.style.padding = "3px 8px";
+        label.style.borderRadius = "999px";
+        label.style.border = "1px solid rgba(231,152,60,0.7)";
+        label.style.background = "#fffdf6";
+        label.style.cursor = "pointer";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = id;
+        checkbox.value = m;
+        checkbox.name = "module";
+
+        const text = document.createElement("span");
+        text.textContent = m;
+
+        label.appendChild(checkbox);
+        label.appendChild(text);
+        moduleList.appendChild(label);
+      });
+    }
+
+    /***********************
+     * 7. 初始化下拉
+     ***********************/
+    function initSelectOptions() {
+      // 学段
+      selectStage.innerHTML = "";
+      const stagePlaceholder = document.createElement("option");
+      stagePlaceholder.value = "";
+      stagePlaceholder.textContent = "请选择学段";
+      selectStage.appendChild(stagePlaceholder);
+      Object.keys(stageConfig).forEach(stage => {
+        const opt = document.createElement("option");
+        opt.value = stage;
+        opt.textContent = stage;
+        selectStage.appendChild(opt);
+      });
+
+      // 学科 & 年级初始占位
+      selectSubject.innerHTML = "";
+      selectSubject.disabled = true;
+      const subPlaceholder = document.createElement("option");
+      subPlaceholder.value = "";
+      subPlaceholder.textContent = "请先选择学段";
+      selectSubject.appendChild(subPlaceholder);
+
+      selectGrade.innerHTML = "";
+      selectGrade.disabled = true;
+      const gradePlaceholder = document.createElement("option");
+      gradePlaceholder.value = "";
+      gradePlaceholder.textContent = "请先选择学段";
+      selectGrade.appendChild(gradePlaceholder);
+
+      // 机型
+      selectModel.innerHTML = "";
+      const modelPlaceholder = document.createElement("option");
+      modelPlaceholder.value = "";
+      modelPlaceholder.textContent = "可选择或保留空白";
+      selectModel.appendChild(modelPlaceholder);
+      modelsConfig.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        selectModel.appendChild(opt);
+      });
+
+      // 学情：占位，具体选项由 updatePerformanceOptions 生成
+      selectPerformance.innerHTML = "";
+      const perfPlaceholder = document.createElement("option");
+      perfPlaceholder.value = "";
+      perfPlaceholder.textContent = "请选择大致学情";
+      selectPerformance.appendChild(perfPlaceholder);
+
+      // 场景
+      selectScene.innerHTML = "";
+      const scenePlaceholder = document.createElement("option");
+      scenePlaceholder.value = "";
+      scenePlaceholder.textContent = "请选择使用场景";
+      selectScene.appendChild(scenePlaceholder);
+      sceneOptions.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        selectScene.appendChild(opt);
+      });
+
+      updatePerformanceOptions();
+    }
+
+    function updateSubjectAndGradeOptions() {
+      const stage = selectStage.value;
+      selectSubject.innerHTML = "";
+      selectGrade.innerHTML = "";
+
+      if (!stage || !stageConfig[stage]) {
+        selectSubject.disabled = true;
+        selectGrade.disabled = true;
+
+        const subPlaceholder = document.createElement("option");
+        subPlaceholder.value = "";
+        subPlaceholder.textContent = "请先选择学段";
+        selectSubject.appendChild(subPlaceholder);
+
+        const gradePlaceholder = document.createElement("option");
+        gradePlaceholder.value = "";
+        gradePlaceholder.textContent = "请先选择学段";
+        selectGrade.appendChild(gradePlaceholder);
+        return;
+      }
+
+      selectSubject.disabled = false;
+      selectGrade.disabled = false;
+
+      const subPlaceholder = document.createElement("option");
+      subPlaceholder.value = "";
+      subPlaceholder.textContent = "请选择学科";
+      selectSubject.appendChild(subPlaceholder);
+      stageConfig[stage].subjects.forEach(sub => {
+        const opt = document.createElement("option");
+        opt.value = sub;
+        opt.textContent = sub;
+        selectSubject.appendChild(opt);
+      });
+
+      const gradePlaceholder = document.createElement("option");
+      gradePlaceholder.value = "";
+      gradePlaceholder.textContent = "请选择年级";
+      selectGrade.appendChild(gradePlaceholder);
+      stageConfig[stage].grades.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g;
+        opt.textContent = g;
+        selectGrade.appendChild(opt);
+      });
+    }
+
+    // 学情选项：小学+英语时增加“还未开始校内学习”
+    function updatePerformanceOptions() {
+      const current = selectPerformance.value;
+      selectPerformance.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "请选择大致学情";
+      selectPerformance.appendChild(placeholder);
+
+      let options = [...basePerformanceOptions];
+      if (selectStage.value === "小学" && selectSubject.value === "英语" &&
+          ["一年级","二年级","三年级"].includes(selectGrade.value)) {
+        options = [...options, extraPerformancePrimaryEnglish];
+      }
+
+      options.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        selectPerformance.appendChild(opt);
+      });
+
+      if (options.includes(current)) {
+        selectPerformance.value = current;
+      } else {
+        selectPerformance.value = "";
+      }
+    }
+
+    /***********************
+     * 8. 顶部摘要 / 话术 / 摘要文案 / 链接
+     ***********************/
+    function updateTopSummary() {
+      const ctx = getCurrentContext();
+      previewTitle.textContent = `${ctx.name}的专属学习方案`;
+      previewSubtitle.textContent =
+        `当前围绕 ${ctx.stage} · ${ctx.grade} · ${ctx.subject} · ${ctx.scene} 场景，为${ctx.name}生成一套可直接对家长复述的方案。`;
+
+      const stageVal = selectStage.value || "未选择";
+      const subjectVal = selectSubject.value || "未选择";
+      const gradeVal = selectGrade.value || "未选择";
+      const sceneVal = selectScene.value || "未选择";
+      const perfVal = selectPerformance.value || "未选择";
+      const modelVal = selectModel.value || "未选择";
+      const modulesText = getSelectedModulesText();
+
+      previewMeta.textContent =
+        `当前档案：学段 - ${stageVal} ｜ 学科 - ${subjectVal} ｜ 年级 - ${gradeVal} ｜ 场景 - ${sceneVal} ｜ 学情 - ${perfVal} ｜ 机型 - ${modelVal} ｜ 提升模块 - ${modulesText}`;
+    }
+
+    function updateTalkBlock() {
+      const ctx = getCurrentContext();
+      const sceneKey = selectScene.value && talkTemplates[selectScene.value]
+        ? selectScene.value
+        : "基础巩固";
+      const tpl = talkTemplates[sceneKey];
+
+      const sections = [
+        { label: "痛点挖掘", text: renderTemplate(tpl.pain, ctx) },
+        { label: "需求共情", text: renderTemplate(tpl.empathy, ctx) },
+        { label: "解决方案", text: renderTemplate(tpl.solution, ctx) },
+        { label: "促单金句", text: renderTemplate(tpl.closing, ctx) }
+      ];
+
+      talkBlock.innerHTML = "";
+      sections.forEach(function({ label, text }) {
+        const div = document.createElement("div");
+        div.className = "talk-para";
+
+        const header = document.createElement("div");
+        header.className = "talk-para-header";
+
+        const strong = document.createElement("strong");
+        strong.textContent = label + "：";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "talk-copy-btn";
+        btn.textContent = "复制";
+        btn.addEventListener("click", function() {
+          const copyText = label + "：" + text;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(copyText).then(function() {
+              btn.textContent = "已复制";
+              setTimeout(function() { btn.textContent = "复制"; }, 1200);
+            }).catch(function() {
+              btn.textContent = "请手动复制";
+              setTimeout(function() { btn.textContent = "复制"; }, 1200);
+            });
+          } else {
+            btn.textContent = "请手动复制";
+            setTimeout(function() { btn.textContent = "复制"; }, 1200);
+          }
+        });
+
+        header.appendChild(strong);
+        header.appendChild(btn);
+
+        const p = document.createElement("p");
+        p.className = "talk-para-text";
+        p.textContent = text;
+
+        div.appendChild(header);
+        div.appendChild(p);
+        talkBlock.appendChild(div);
+      });
+    }
+
+    function updateDailyPlanHint() {
+      const ctx = getCurrentContext();
+      const stageKey = selectStage.value && dailyPlanTemplates[selectStage.value]
+        ? selectStage.value
+        : "小学";
+      const stageTplSet = dailyPlanTemplates[stageKey];
+
+      const sceneKey = selectScene.value && stageTplSet[selectScene.value]
+        ? selectScene.value
+        : "default";
+      const tpl = stageTplSet[sceneKey] || stageTplSet.default;
+
+      const text = renderTemplate(tpl, ctx);
+      dailyPlanHint.textContent = text;
+    }
+
+    /***********************
+     * 8.5 学科学习路径 + 话术路径参考
+     ***********************/
+    const PERF_LEVEL = {
+      "中等偏下": "基础差",
+      "中等":     "中等",
+      "拔高":     "优异",
+      "0基础":    "基础差"
+    };
+    const MID_LEVEL = {
+      "中等偏下": "夯实基础",
+      "中等":     "突破进阶",
+      "拔高":     "快速拔高",
+      "0基础":    "夯实基础"
+    };
+    const PRIMARY_GRADE_MATH = {
+      "一年级":"1-2年级","二年级":"1-2年级",
+      "三年级":"3-4年级","四年级":"3-4年级",
+      "五年级":"5-6年级","六年级":"5-6年级"
+    };
+    const PRIMARY_GRADE_CHINESE = PRIMARY_GRADE_MATH;
+    const PRIMARY_GRADE_ENG = {
+      "一年级":"1-3年级","二年级":"1-3年级","三年级":"1-3年级",
+      "四年级":"4-6年级","五年级":"4-6年级","六年级":"4-6年级"
+    };
+    const MID_GRADE = {
+      "初一":"初一","初二":"初二","初三":"初三"
+    };
+
+    function getPathData() {
+      return window.PLAN_DATA || null;
+    }
+
+    function updatePathBlock() {
+      const block = document.getElementById("pathBlock");
+      if (!block) return;
+      const pd = getPathData();
+      if (!pd) {
+        block.innerHTML = '<p style="color:var(--text-light);font-size:12px;">路径数据未加载，请检查 pathdata.js 是否存在。</p>';
+        return;
+      }
+
+      const stage   = selectStage.value;
+      const grade   = selectGrade.value;
+      const subject = selectSubject.value;
+      const perf    = selectPerformance.value;
+
+      if (!stage || !grade || !subject) {
+        block.innerHTML = '<p style="color:var(--text-light);font-size:12px;">请先选择学段、年级和学科。</p>';
+        return;
+      }
+
+      let pathInfo = null;
+      let talkItems = [];
+      let label = "";
+
+      // 匹配学习路径
+      if (stage === "小学") {
+        if (subject === "数学") {
+          const lvKey = PERF_LEVEL[perf] || "中等";
+          const grKey = PRIMARY_GRADE_MATH[grade];
+          if (pd.primaryMath && pd.primaryMath[lvKey] && grKey && pd.primaryMath[lvKey][grKey]) {
+            const d = pd.primaryMath[lvKey][grKey];
+            pathInfo = { daily: d.daily, exam: d.exam };
+            label = `小学数学 · ${grKey} · ${lvKey}`;
+          }
+        } else if (subject === "语文") {
+          const grKey = PRIMARY_GRADE_CHINESE[grade];
+          if (pd.primaryChinese && grKey && pd.primaryChinese[grKey]) {
+            const d = pd.primaryChinese[grKey];
+            pathInfo = { daily: d["夯实基础"], exam: d["能力进阶"] };
+            label = `小学语文 · ${grKey}`;
+          }
+        } else if (subject === "英语") {
+          const grKey = PRIMARY_GRADE_ENG[grade];
+          if (pd.primaryEnglish && grKey && pd.primaryEnglish[grKey]) {
+            const d = pd.primaryEnglish[grKey];
+            pathInfo = { daily: d["夯实基础"], exam: d["阶段备考"] };
+            label = `小学英语 · ${grKey}`;
+          }
+        }
+        // 话术参考
+        if (pd.primaryTalk && pd.primaryTalk[subject]) {
+          talkItems = pd.primaryTalk[subject].slice(0, 3);
+        }
+      } else if (stage === "初中") {
+        const lvKey = MID_LEVEL[perf] || "突破进阶";
+        const grKey = MID_GRADE[grade] || grade;
+        if (subject === "数学" && pd.midMath && pd.midMath[grKey]) {
+          const d = pd.midMath[grKey][lvKey];
+          if (d) { pathInfo = { daily: d.daily, exam: d.exam }; label = `初中数学 · ${grKey} · ${lvKey}`; }
+        } else if (subject === "英语" && pd.midEnglish && pd.midEnglish[grKey]) {
+          const d = pd.midEnglish[grKey][lvKey];
+          if (d) { pathInfo = { daily: d, exam: "" }; label = `初中英语 · ${grKey} · ${lvKey}`; }
+        }
+        if (pd.midTalk && pd.midTalk[subject]) {
+          talkItems = pd.midTalk[subject].slice(0, 3);
+        }
+      }
+
+      if (!pathInfo && !talkItems.length) {
+        block.innerHTML = '<p style="color:var(--text-light);font-size:12px;">暂无该学段 / 学科的学习路径数据。</p>';
+        return;
+      }
+
+      let html = '';
+
+      // 学科学习路径
+      if (pathInfo) {
+        html += '<div style="margin-bottom:8px;font-size:11px;color:var(--accent-deep);font-weight:600;">【' + label + '】</div>';
+        if (pathInfo.daily) {
+          html += '<div style="margin-bottom:6px;"><strong>日常学习：</strong>' + pathInfo.daily + '</div>';
+        }
+        if (pathInfo.exam) {
+          html += '<div><strong>阶段备考：</strong>' + pathInfo.exam + '</div>';
+        }
+      }
+
+      // 话术常见问题参考
+      if (talkItems.length) {
+        html += '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--accent-deep);font-weight:600;margin-bottom:6px;">常见学习问题 · 机器使用建议</div>';
+        talkItems.forEach(function(item) {
+          if (!item.path) return;
+          html += '<div style="margin-bottom:8px;">';
+          if (item.problem) {
+            html += '<div style="font-size:11px;font-weight:600;color:var(--text-main);margin-bottom:2px;">' + item.problem + '</div>';
+          }
+          html += '<div style="font-size:11px;color:var(--text-light);line-height:1.6;">' + item.path.slice(0, 200) + (item.path.length > 200 ? '…' : '') + '</div>';
+          html += '</div>';
+        });
+      }
+
+      block.innerHTML = html;
+    }
+
+    function updatePlanLink() {
+      const ctx = getCurrentContext();
+
+      // 话术解决方案
+      const sceneKey = selectScene.value && talkTemplates[selectScene.value]
+        ? selectScene.value : "基础巩固";
+      const solution = renderTemplate(talkTemplates[sceneKey].solution, ctx);
+
+      // 有效计划行（空时用默认）
+      const available = getAvailableFeatures(ctx);
+      const baseList = available.length ? available : planFeaturesRaw;
+      const effectivePlan = planRowsData.length ? planRowsData : buildDefaultPlan(ctx);
+      const plan = effectivePlan.map(row => {
+        const feat = baseList.find(f => f.id === row.featureId);
+        return {
+          name: feat ? feat.name : (row.featureId || "功能"),
+          timesPerWeek: row.timesPerWeek ?? 3,
+          minutesPerTime: row.minutesPerTime ?? 20
+        };
+      });
+
+      // 推荐功能列表（最多 8 项）
+      const features = baseList.slice(0, 8).map(f => ({
+        name: f.name,
+        recommendUsage: f.recommendUsage || ""
+      }));
+
+      const payload = {
+        name: ctx.name,
+        stage: selectStage.value || "",
+        grade: selectGrade.value || "",
+        subject: selectSubject.value || "",
+        performance: selectPerformance.value || "",
+        scene: selectScene.value || "",
+        model: selectModel.value || "",
+        modules: getSelectedModuleValues(),
+        solution,
+        features,
+        plan
+      };
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const reportPath = location.href.replace(/\/[^/]*$/, "/report.html");
+      planLinkInput.value = reportPath + "#" + encoded;
+      linkIntro.textContent =
+        renderTemplate("{{name}} 的专属学习规划已生成，复制链接发给家长即可查看。", ctx);
+    }
+
+    /***********************
+     * 9. 学习方案编辑器：功能清单 + 颗粒度
+     ***********************/
+    let planRowsData = [];
+    let planTouchedByUser = false;
+
+    function buildDefaultPlan(ctx) {
+      const available = getAvailableFeatures(ctx);
+      const baseList = available.length ? available : planFeaturesRaw;
+      const list = [];
+      if (baseList[0]) list.push({ featureId: baseList[0].id, timesPerWeek: 3, minutesPerTime: 20 });
+      if (baseList[1]) list.push({ featureId: baseList[1].id, timesPerWeek: 2, minutesPerTime: 25 });
+      return list;
+    }
+
+    function renderPlanRows() {
+      planRowsContainer.innerHTML = "";
+      const ctx = getCurrentContext();
+      const available = getAvailableFeatures(ctx);
+      const baseList = available.length ? available : planFeaturesRaw;
+
+      if (planRowsData.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.fontSize = "12px";
+        empty.style.color = "#7b6b5a";
+        empty.textContent = `当前还没有具体的功能安排，系统已根据${ctx.name}的情况给出一份建议，你可以点击下方“新增一条学习安排”开始配置。`;
+        planRowsContainer.appendChild(empty);
+        return;
+      }
+
+      planRowsData.forEach((row, index) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "plan-row";
+
+        const featureCell = document.createElement("div");
+        const featureSelect = document.createElement("select");
+
+        baseList.forEach(f => {
+          const opt = document.createElement("option");
+          opt.value = f.id;
+          opt.textContent = f.name;
+          featureSelect.appendChild(opt);
+        });
+
+        const currentId = row.featureId;
+        const existsInBase = baseList.some(f => f.id === currentId);
+        if (!existsInBase && baseList[0]) {
+          featureSelect.value = baseList[0].id;
+          row.featureId = baseList[0].id;
+        } else {
+          featureSelect.value = currentId || (baseList[0] && baseList[0].id);
+        }
+
+        featureSelect.addEventListener("change", () => {
+          planRowsData[index].featureId = featureSelect.value;
+          planTouchedByUser = true;
+        });
+        featureCell.appendChild(featureSelect);
+
+        const freqCell = document.createElement("div");
+        const freqInput = document.createElement("input");
+        freqInput.type = "number";
+        freqInput.min = "1";
+        freqInput.max = "14";
+        freqInput.value = row.timesPerWeek ?? 3;
+        freqInput.addEventListener("input", () => {
+          const v = parseInt(freqInput.value, 10);
+          planRowsData[index].timesPerWeek = isNaN(v) || v <= 0 ? 1 : v;
+          planTouchedByUser = true;
+        });
+        freqCell.appendChild(freqInput);
+
+        const durCell = document.createElement("div");
+        const durInput = document.createElement("input");
+        durInput.type = "number";
+        durInput.min = "5";
+        durInput.max = "120";
+        durInput.step = "5";
+        durInput.value = row.minutesPerTime ?? 20;
+        durInput.addEventListener("input", () => {
+          const v = parseInt(durInput.value, 10);
+          planRowsData[index].minutesPerTime = isNaN(v) || v <= 0 ? 5 : v;
+          planTouchedByUser = true;
+        });
+        durCell.appendChild(durInput);
+
+        const actionCell = document.createElement("div");
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.textContent = "删除";
+        delBtn.addEventListener("click", () => {
+          planRowsData.splice(index, 1);
+          planTouchedByUser = true;
+          renderPlanRows();
+        });
+        actionCell.appendChild(delBtn);
+
+        rowEl.appendChild(featureCell);
+        rowEl.appendChild(freqCell);
+        rowEl.appendChild(durCell);
+        rowEl.appendChild(actionCell);
+
+        planRowsContainer.appendChild(rowEl);
+      });
+    }
+
+    function resetPlanIfNotTouched() {
+      if (planTouchedByUser) return;
+      const ctx = getCurrentContext();
+      planRowsData = buildDefaultPlan(ctx);
+      renderPlanRows();
+    }
+
+    /***********************
+     * 10. 复制链接
+     ***********************/
+    copyLinkBtn.addEventListener("click", () => {
+      const text = planLinkInput.value;
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          copyLinkBtn.textContent = "已复制";
+          setTimeout(() => (copyLinkBtn.textContent = "复制链接"), 1200);
+        }).catch(() => {
+          planLinkInput.select();
+          copyLinkBtn.textContent = "请手动复制";
+          setTimeout(() => (copyLinkBtn.textContent = "复制链接"), 1200);
+        });
+      } else {
+        planLinkInput.select();
+        copyLinkBtn.textContent = "请手动复制";
+        setTimeout(() => (copyLinkBtn.textContent = "复制链接"), 1200);
+      }
+    });
+
+    /***********************
+     * 11. 事件绑定 & 初始化
+     ***********************/
+    document.addEventListener("DOMContentLoaded", () => {
+      initSelectOptions();
+      updateTopSummary();
+      updateTalkBlock();
+      updateDailyPlanHint();
+      updatePathBlock();
+      updatePlanLink();
+      resetPlanIfNotTouched();
+
+      addPlanRowBtn.addEventListener("click", () => {
+        const ctx = getCurrentContext();
+        const available = getAvailableFeatures(ctx);
+        const baseList = available.length ? available : planFeaturesRaw;
+        const defaultId = baseList[0] ? baseList[0].id : "";
+        const defaultRow = { featureId: defaultId, timesPerWeek: 3, minutesPerTime: 20 };
+        planRowsData.push(defaultRow);
+        planTouchedByUser = true;
+        renderPlanRows();
+      });
+
+      inputName.addEventListener("input", () => {
+        updateTopSummary();
+        updateTalkBlock();
+        updateDailyPlanHint();
+        updatePlanLink();
+      });
+
+      selectStage.addEventListener("change", () => {
+        updateSubjectAndGradeOptions();
+        updateModuleOptions();
+        updatePerformanceOptions();
+        updateTopSummary();
+        updateTalkBlock();
+        updateDailyPlanHint();
+        updatePathBlock();
+        updatePlanLink();
+        resetPlanIfNotTouched();
+      });
+
+      selectSubject.addEventListener("change", () => {
+        updateModuleOptions();
+        updatePerformanceOptions();
+        updateTopSummary();
+        updateTalkBlock();
+        updateDailyPlanHint();
+        updatePathBlock();
+        updatePlanLink();
+        renderPlanRows();
+      });
+
+      selectGrade.addEventListener("change", () => {
+        updateTopSummary();
+        updateTalkBlock();
+        updateDailyPlanHint();
+        updatePathBlock();
+        updatePlanLink();
+      });
+
+      selectModel.addEventListener("change", () => {
+        updateTopSummary();
+        updateTalkBlock();
+        updateDailyPlanHint();
+        updatePlanLink();
+      });
+
+      selectPerformance.addEventListener("change", () => {
+        updateTopSummary();
+        updateTalkBlock();
+        updateDailyPlanHint();
+        updatePathBlock();
+        updatePlanLink();
+        renderPlanRows();
+      });
+
+      selectScene.addEventListener("change", () => {
+        updateTopSummary();
+        updateTalkBlock();
+        updateDailyPlanHint();
+        updatePlanLink();
+        resetPlanIfNotTouched();
+      });
+    });
+  </script>
+</body>
+</html>
